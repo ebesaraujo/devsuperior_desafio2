@@ -2,10 +2,9 @@ package com.devsuperior.desafio2.entities;
 
 import jakarta.persistence.*;
 
-import java.util.HashSet;
-import java.util.List;
+import java.time.Instant;
 import java.util.Objects;
-import java.util.Set;
+
 
 @Entity
 @Table(name = "tb_bloco")
@@ -16,10 +15,19 @@ public class Bloco {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
+    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
+	private Instant start;
+	    
+	@Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
+	private Instant finish;
     
-    @OneToMany(mappedBy = "id.bloco")
-    private Set<ActivityBloco> itens_blocos = new HashSet<>();
+	@ManyToOne
+    @JoinColumn(name = "activity_id")
+    private Activity activity;
+	
+	public Bloco() {
+	
+	}
 
 	public Long getId() {
 		return id;
@@ -29,20 +37,28 @@ public class Bloco {
 		this.id = id;
 	}
 
-	public String getName() {
-		return name;
+	public Instant getStart() {
+		return start;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+	public void setStart(Instant start) {
+		this.start = start;
 	}
 
-	public Set<ActivityBloco> getItensBlocos() {
-		return itens_blocos;
+	public Instant getFinish() {
+		return finish;
 	}
 
-	public List<Bloco> getBlocos() {
-	    return itens_blocos.stream().map(x -> x.getBloco()).toList();
+	public void setFinish(Instant finish) {
+		this.finish = finish;
+	}
+
+	public Activity getActivity() {
+		return activity;
+	}
+
+	public void setActivity(Activity activity) {
+		this.activity = activity;
 	}
 
 	@Override
@@ -61,5 +77,6 @@ public class Bloco {
 		Bloco other = (Bloco) obj;
 		return Objects.equals(id, other.id);
 	}
-	    
+	
+	
 }

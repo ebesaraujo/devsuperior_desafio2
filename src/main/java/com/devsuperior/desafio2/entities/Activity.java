@@ -2,6 +2,7 @@ package com.devsuperior.desafio2.entities;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -25,13 +26,7 @@ public class Activity {
             inverseJoinColumns = @JoinColumn(name = "participant_id"))
     private Set<Participant> participants = new HashSet<>();
     
-    @ManyToMany
-    @JoinTable(name = "tb_activity_bloco",
-            joinColumns = @JoinColumn(name = "activity_id"),
-            inverseJoinColumns = @JoinColumn(name = "bloco_id"))
-    private Set<Bloco> blocos = new HashSet<>();
-    
-    
+      
     @ManyToOne
     @JoinColumn(name = "category_id")
     private Category category;
@@ -39,9 +34,9 @@ public class Activity {
     @OneToMany(mappedBy = "id.activity")
     private Set<ActivityParticipant> items = new HashSet<>();
     
-    @OneToMany(mappedBy = "id.activity")
-    private Set<ActivityBloco> itens_blocos = new HashSet<>();
-    
+    @OneToMany(mappedBy = "activity")
+    private List<Bloco> blocos = new ArrayList<>();
+      
     public Activity() {
     }
 
@@ -102,13 +97,10 @@ public class Activity {
 	    return items.stream().map(x -> x.getParticipant()).toList();
 	}
 	
-	public Set<ActivityBloco> getItensBlocos() {
-		return itens_blocos;
-	}
+	 public List<Bloco> getBlocos() {
+	        return blocos;
+	 }
 
-	public List<Bloco> getBlocos() {
-	    return itens_blocos.stream().map(x -> x.getBloco()).toList();
-	}
 	
 	@Override
 	public int hashCode() {
